@@ -1,0 +1,61 @@
+/* ==========================================================
+   NYCHTHEMERON :: fx layer
+   grid · scanlines · hex rain · boot overlay · glitch
+   ========================================================== */
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 20%, transparent 75%);
+}
+
+.scan {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px);
+}
+.scan::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 120px;
+  background: linear-gradient(180deg, transparent, rgba(92,255,200,0.035), transparent);
+  animation: beam 7s linear infinite;
+}
+@keyframes beam { from { top: -120px; } to { top: 100%; } }
+
+#rain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.16; }
+
+#boot {
+  position: fixed; inset: 0; z-index: 100; background: var(--bg);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+  transition: opacity .5s;
+}
+#boot pre {
+  font: inherit; font-size: 12px; line-height: 1.7; color: var(--dim);
+  width: 100%; max-width: 560px; white-space: pre-wrap;
+}
+#boot .ok { color: var(--acc); }
+#boot.gone { opacity: 0; pointer-events: none; }
+
+.glitch::before, .glitch::after {
+  content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+  -webkit-background-clip: initial; background: none; opacity: 0;
+}
+.glitch::before { color: var(--warn); animation: g1 4.5s infinite steps(1); }
+.glitch::after  { color: var(--cyan); animation: g2 4.5s infinite steps(1); }
+@keyframes g1 {
+  0%, 90%, 100% { opacity: 0; }
+  91% { opacity: .8; transform: translate(-3px, 1px); clip-path: inset(10% 0 60% 0); }
+  93% { opacity: .8; transform: translate(3px, -1px); clip-path: inset(55% 0 20% 0); }
+  95% { opacity: 0; }
+}
+@keyframes g2 {
+  0%, 90%, 100% { opacity: 0; }
+  92% { opacity: .8; transform: translate(3px, 0); clip-path: inset(40% 0 35% 0); }
+  94% { opacity: .8; transform: translate(-2px, 1px); clip-path: inset(0 0 75% 0); }
+  96% { opacity: 0; }
+}
+
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes sweep { from { left: -80px; } to { left: 100%; } }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }

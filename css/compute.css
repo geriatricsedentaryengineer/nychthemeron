@@ -1,0 +1,67 @@
+/* ==========================================================
+   NYCHTHEMERON :: compute module
+   progress · status · core reactor · telemetry · log
+   ========================================================== */
+.row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.row-head b { color: var(--fg); font-weight: 600; }
+.row-head .tgt { color: var(--dim); font-size: 11px; letter-spacing: 0.14em; }
+
+#pct {
+  font-size: 28px; font-weight: 800; color: var(--acc);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+}
+
+.bar { height: 2px; background: var(--line); position: relative; overflow: hidden; margin-bottom: 30px; }
+#fill {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  background: var(--acc); box-shadow: 0 0 12px var(--acc);
+}
+.bar::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 80px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  animation: sweep 1.1s linear infinite;
+}
+
+.stage { color: var(--dim); font-size: 10px; letter-spacing: 0.2em; margin-bottom: 8px; }
+
+.status {
+  min-height: 46px; font-size: 16px; line-height: 1.4; margin-bottom: 24px; color: var(--fg);
+  border-left: 2px solid var(--acc); padding: 4px 0 4px 14px;
+}
+.status::after { content: "▌"; color: var(--acc); animation: blink 0.8s steps(1) infinite; margin-left: 2px; }
+
+.core-wrap { display: grid; grid-template-columns: 150px 1fr; gap: 26px; align-items: center; margin-bottom: 26px; }
+.core { position: relative; width: 150px; height: 150px; }
+.core svg { position: absolute; inset: 0; }
+.r1 { animation: spin 6s linear infinite; transform-origin: 75px 75px; }
+.r2 { animation: spin 2.2s linear infinite reverse; transform-origin: 75px 75px; }
+.r3 { animation: spin 1.1s linear infinite; transform-origin: 75px 75px; }
+.core-text {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+#cycler { font-size: 22px; font-weight: 800; color: var(--fg); letter-spacing: 0.06em; }
+#phase { font-size: 9px; color: var(--dim); letter-spacing: 0.2em; margin-top: 4px; }
+
+.metrics {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--line); border: 1px solid var(--line);
+}
+.metric { background: var(--bg); padding: 12px 14px; }
+.metric span { display: block; font-size: 9px; color: var(--dim); letter-spacing: 0.18em; margin-bottom: 6px; }
+.metric b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.log {
+  height: 158px; overflow: hidden; font-size: 10.5px; line-height: 1.6; color: var(--dim);
+  border-top: 1px solid var(--line); padding-top: 12px;
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%);
+  white-space: pre; font-family: inherit;
+}
+.log .ok { color: var(--acc); }
+.log .w  { color: var(--warn); }
+
+@media (max-width: 520px) {
+  .core-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .metrics { width: 100%; }
+}

@@ -1,0 +1,29 @@
+/* ==========================================================
+   NYCHTHEMERON :: result module
+   ========================================================== */
+.from { color: var(--dim); margin-bottom: 18px; letter-spacing: 0.1em; font-size: 12px; }
+.from b { color: var(--fg); }
+
+.answer {
+  font-size: clamp(46px, 12vw, 86px); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  color: var(--acc); text-shadow: 0 0 40px rgba(92,255,200,0.35);
+  margin-bottom: 26px; position: relative; word-break: break-all;
+}
+.answer.done { animation: glitch-answer 2.8s infinite; }
+@keyframes glitch-answer {
+  0%, 92%, 100% { transform: none; text-shadow: 0 0 40px rgba(92,255,200,0.35); }
+  93% { transform: translateX(-3px) skewX(-6deg); text-shadow: 3px 0 var(--warn), -3px 0 var(--cyan); }
+  95% { transform: translateX(2px); text-shadow: -2px 0 var(--warn), 2px 0 var(--cyan); }
+}
+
+.readout {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); margin-bottom: 30px;
+}
+.readout div { background: var(--bg); padding: 12px 14px; }
+.readout span { display: block; font-size: 9px; color: var(--dim); letter-spacing: 0.18em; margin-bottom: 6px; }
+.readout b { font-weight: 600; font-size: 13px; }
+
+@media (max-width: 520px) {
+  .readout { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NYCHTHEMERON // Next-Day Prediction Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/input.css">
+<link rel="stylesheet" href="css/compute.css">
+<link rel="stylesheet" href="css/result.css">
+</head>
+<body>
+<div id="boot"><pre id="bootLog"></pre></div>
+<canvas id="rain"></canvas>
+<div class="grid-bg"></div>
+<div class="scan"></div>
+
+<div class="shell" id="shell">
+  <header class="top">
+    <div class="brand"><b>NYX</b><span>//</span>build 9.4.1-rc · classified</div>
+    <div><i class="dot"></i><span id="sys">Online · Node 07</span></div>
+  </header>
+
+  <main>
+    <!-- INPUT -->
+    <section id="input" class="panel">
+      <div class="eyebrow">[ Next-Day Prediction Engine ]</div>
+      <h1 class="glitch" data-text="NYCHTHEMERON">NYCHTHEMERON</h1>
+      <p class="sub">Deterministic 24h-cycle inference on a 7-state cyclic manifold. Military-grade. Peer-reviewed by a pigeon.</p>
+
+      <div class="label">// Input vector</div>
+      <div class="days" id="days"></div>
+      <div class="hint" id="hint">Keys 1–7 to select · Enter to execute</div>
+
+      <button class="btn" id="run">EXECUTE PREDICTION <kbd>⏎</kbd></button>
+    </section>
+
+    <!-- COMPUTE -->
+    <section id="compute" class="panel hidden">
+      <div class="row-head">
+        <div class="tgt">TARGET · <b id="tgt"></b> + 1</div>
+        <div id="pct">0.0%</div>
+      </div>
+      <div class="bar"><div id="fill"></div></div>
+
+      <div class="stage">
+        <span id="stageNo">STAGE 00/00</span>
+      </div>
+      <div class="status" id="status"></div>
+
+      <div class="core-wrap">
+        <div class="core">
+          <svg viewBox="0 0 150 150">
+            <circle cx="75" cy="75" r="72" fill="none" stroke="#151a1f" stroke-width="1"/>
+            <circle class="r1" cx="75" cy="75" r="72" fill="none" stroke="#5cffc8" stroke-width="1" stroke-dasharray="2 6"/>
+            <circle class="r2" cx="75" cy="75" r="60" fill="none" stroke="#5cffc8" stroke-width="2" stroke-dasharray="70 307" stroke-linecap="round"/>
+            <circle class="r3" cx="75" cy="75" r="50" fill="none" stroke="#56616b" stroke-width="1" stroke-dasharray="20 12"/>
+          </svg>
+          <div class="core-text">
+            <div id="cycler">MON</div>
+            <div id="phase">SCANNING</div>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric"><span>QUBITS</span><b id="m1">0</b></div>
+          <div class="metric"><span>PFLOPS</span><b id="m2">0</b></div>
+          <div class="metric"><span>ENTROPY</span><b id="m3">0</b></div>
+          <div class="metric"><span>CORE TEMP</span><b id="m4">0</b></div>
+        </div>
+      </div>
+
+      <pre class="log" id="log"></pre>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="panel hidden">
+      <div class="label">// Output resolved</div>
+      <div class="from">INPUT <b id="rIn"></b> &nbsp;→&nbsp; f(x) = x + 1</div>
+      <div class="answer" id="answer"></div>
+      <div class="readout">
+        <div><span>CONFIDENCE</span><b>100.0000%</b></div>
+        <div><span>COMPUTE TIME</span><b id="elapsed">—</b></div>
+        <div><span>MARGIN OF ERROR</span><b>±0 DAYS</b></div>
+      </div>
+      <button class="btn ghost" id="again">RUN NEW PREDICTION <kbd>⏎</kbd></button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="sess">SESSION 0x0000</span>
+    <span id="clock">--:--:--</span>
+  </footer>
+</div>
+
+<!-- core -->
+<script src="js/core/config.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/scheduler.js"></script>
+<!-- fx -->
+<script src="js/fx/rain.js"></script>
+<script src="js/fx/boot.js"></script>
+<script src="js/fx/typewriter.js"></script>
+<script src="js/fx/decode.js"></script>
+<!-- engine -->
+<script src="js/engine/telemetry.js"></script>
+<script src="js/engine/predictor.js"></script>
+<!-- ui -->
+<script src="js/ui/selector.js"></script>
+<script src="js/ui/controls.js"></script>
+<!-- entry -->
+<script src="js/main.js"></script>
+</body>
+</html>

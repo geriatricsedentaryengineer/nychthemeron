@@ -1,0 +1,40 @@
+/* ==========================================================
+   NYCHTHEMERON :: input module
+   ========================================================== */
+.eyebrow { color: var(--acc); font-size: 11px; letter-spacing: 0.3em; margin-bottom: 12px; opacity: 0.85; }
+
+h1 {
+  font-size: clamp(26px, 8.4vw, 56px); font-weight: 800; line-height: 1;
+  letter-spacing: -0.02em; margin-bottom: 16px; position: relative; display: inline-block;
+  background: linear-gradient(90deg, var(--fg) 55%, var(--acc));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.sub { color: var(--dim); margin-bottom: 44px; max-width: 420px; line-height: 1.6; }
+
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px; }
+.days.shake { animation: shake 0.35s; }
+
+.day {
+  background: transparent; color: var(--dim);
+  border: 1px solid var(--faint); padding: 18px 0 14px;
+  font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+  cursor: pointer; position: relative; transition: all 0.15s;
+}
+.day small {
+  display: block; font-size: 9px; font-weight: 400; color: var(--faint);
+  margin-top: 6px; transition: color .15s;
+}
+.day:hover { color: var(--fg); border-color: var(--dim); }
+.day.sel {
+  color: var(--acc); border-color: var(--acc); background: var(--acc-soft);
+  box-shadow: 0 0 24px -8px var(--acc);
+}
+.day.sel small { color: var(--acc); }
+
+.hint { color: var(--faint); font-size: 11px; margin-bottom: 28px; height: 14px; }
+.hint.err { color: var(--warn); }
+
+@media (max-width: 520px) {
+  .days { grid-template-columns: repeat(4, 1fr); }
+}
